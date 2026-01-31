@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ssd-valid"
+version = "0.1.0"
+description = "SSD / NVMe health validation tools"
+requires-python = ">=3.10"
+
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-mock",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+pythonpath = ["src"]
+addopts = "-v --tb=short"
+
+[tool.pyright]
+include = ["src", "test"]
+extraPaths = ["src"]
+
+[tool.pylint.MASTER]
+init-hook = 'import sys; sys.path.append("src")'
+
